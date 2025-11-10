@@ -1,5 +1,5 @@
-// API Configuration
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://admin.pubgshop.games/api"
+// API Configuration - Hardcoded for Cloudflare Pages
+export const API_BASE_URL = "https://admin.pubgshop.games/api"
 
 // API Response Types
 export interface ApiResponse<T> {

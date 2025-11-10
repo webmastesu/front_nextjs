@@ -24,8 +24,17 @@ export function PaymentMethods() {
 
   const fetchPayments = async () => {
     try {
-      const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://admin.pubgshop.games/api"
-      const response = await fetch(`${API_BASE_URL}/payments`)
+      const API_BASE_URL = "https://admin.pubgshop.games/api"
+      // Add cache-busting timestamp to prevent caching
+      const url = `${API_BASE_URL}/payments?t=${Date.now()}`
+      const response = await fetch(url, {
+        cache: 'no-store',
+        headers: {
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'Pragma': 'no-cache',
+          'Expires': '0',
+        },
+      })
       const data = await response.json()
       setPayments(data.data || [])
     } catch (error) {
