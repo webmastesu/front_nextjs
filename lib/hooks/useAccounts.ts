@@ -3,10 +3,19 @@
 import useSWR from "swr"
 import { Account, ApiResponse, API_BASE_URL } from "@/lib/api"
 
-// SWR Fetcher
+// SWR Fetcher with cache-busting
 const fetcher = async (url: string) => {
-  const response = await fetch(url, {
-    cache: 'no-store', // For static export
+  // Add timestamp to prevent browser caching
+  const cacheBuster = `?t=${Date.now()}`
+  const urlWithCacheBuster = url.includes('?') ? `${url}&t=${Date.now()}` : `${url}${cacheBuster}`
+  
+  const response = await fetch(urlWithCacheBuster, {
+    cache: 'no-store',
+    headers: {
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
+    },
   })
   if (!response.ok) {
     throw new Error("Failed to fetch")
@@ -20,9 +29,10 @@ export function useAccounts() {
     `${API_BASE_URL}/accounts`,
     fetcher,
     {
-      revalidateOnFocus: false,
+      revalidateOnFocus: true,
       revalidateOnReconnect: true,
-      dedupingInterval: 60000,
+      revalidateOnMount: true,
+      dedupingInterval: 0,
       refreshInterval: 0,
       keepPreviousData: true,
     }
@@ -42,9 +52,10 @@ export function useAccount(id: string | null) {
     id ? `${API_BASE_URL}/accounts/${id}` : null,
     fetcher,
     {
-      revalidateOnFocus: false,
+      revalidateOnFocus: true,
       revalidateOnReconnect: true,
-      dedupingInterval: 60000,
+      revalidateOnMount: true,
+      dedupingInterval: 0,
       keepPreviousData: true,
     }
   )

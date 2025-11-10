@@ -73,8 +73,14 @@ export interface Account {
 
 // API Functions
 export async function fetchGames(): Promise<ApiResponse<Game[]>> {
-  const response = await fetch(`${API_BASE_URL}/games`, {
-    cache: 'no-store', // For static export, always fetch fresh data
+  const url = `${API_BASE_URL}/games?t=${Date.now()}`
+  const response = await fetch(url, {
+    cache: 'no-store',
+    headers: {
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
+    },
   })
   if (!response.ok) {
     throw new Error("Failed to fetch games")
@@ -83,8 +89,14 @@ export async function fetchGames(): Promise<ApiResponse<Game[]>> {
 }
 
 export async function fetchGameBySlug(slug: string): Promise<ApiResponse<Game>> {
-  const response = await fetch(`${API_BASE_URL}/games/${slug}`, {
+  const url = `${API_BASE_URL}/games/${slug}?t=${Date.now()}`
+  const response = await fetch(url, {
     cache: 'no-store',
+    headers: {
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
+    },
   })
   if (!response.ok) {
     throw new Error("Failed to fetch game")
@@ -93,8 +105,14 @@ export async function fetchGameBySlug(slug: string): Promise<ApiResponse<Game>> 
 }
 
 export async function fetchGameItems(slug: string): Promise<ApiResponse<Item[]>> {
-  const response = await fetch(`${API_BASE_URL}/games/${slug}/items`, {
+  const url = `${API_BASE_URL}/games/${slug}/items?t=${Date.now()}`
+  const response = await fetch(url, {
     cache: 'no-store',
+    headers: {
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
+    },
   })
   if (!response.ok) {
     throw new Error("Failed to fetch game items")
@@ -103,8 +121,14 @@ export async function fetchGameItems(slug: string): Promise<ApiResponse<Item[]>>
 }
 
 export async function fetchAccounts(): Promise<ApiResponse<Account[]>> {
-  const response = await fetch(`${API_BASE_URL}/accounts`, {
+  const url = `${API_BASE_URL}/accounts?t=${Date.now()}`
+  const response = await fetch(url, {
     cache: 'no-store',
+    headers: {
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
+    },
   })
   if (!response.ok) {
     throw new Error("Failed to fetch accounts")
@@ -113,8 +137,14 @@ export async function fetchAccounts(): Promise<ApiResponse<Account[]>> {
 }
 
 export async function fetchAccountById(id: string): Promise<ApiResponse<Account>> {
-  const response = await fetch(`${API_BASE_URL}/accounts/${id}`, {
+  const url = `${API_BASE_URL}/accounts/${id}?t=${Date.now()}`
+  const response = await fetch(url, {
     cache: 'no-store',
+    headers: {
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
+    },
   })
   if (!response.ok) {
     throw new Error("Failed to fetch account")

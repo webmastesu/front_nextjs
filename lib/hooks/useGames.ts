@@ -3,10 +3,19 @@
 import useSWR from "swr"
 import { fetchGames, fetchGameBySlug, Game, ApiResponse, API_BASE_URL } from "@/lib/api"
 
-// SWR Fetcher
+// SWR Fetcher with cache-busting
 const fetcher = async (url: string) => {
-  const response = await fetch(url, {
-    cache: 'no-store', // For static export
+  // Add timestamp to prevent browser caching
+  const cacheBuster = `?t=${Date.now()}`
+  const urlWithCacheBuster = url.includes('?') ? `${url}&t=${Date.now()}` : `${url}${cacheBuster}`
+  
+  const response = await fetch(urlWithCacheBuster, {
+    cache: 'no-store',
+    headers: {
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
+    },
   })
   if (!response.ok) {
     throw new Error("Failed to fetch")
@@ -20,9 +29,10 @@ export function useGames() {
     `${API_BASE_URL}/games`,
     fetcher,
     {
-      revalidateOnFocus: false, // Don't revalidate on window focus
+      revalidateOnFocus: true, // Revalidate when window gets focus
       revalidateOnReconnect: true, // Revalidate on reconnect
-      dedupingInterval: 60000, // Dedupe requests within 60 seconds
+      revalidateOnMount: true, // Always revalidate on mount
+      dedupingInterval: 0, // Disable deduping to always fetch fresh data
       refreshInterval: 0, // Don't auto-refresh
       keepPreviousData: true, // Keep previous data while loading new data
     }
@@ -42,9 +52,10 @@ export function useGame(slug: string | null) {
     slug ? `${API_BASE_URL}/games/${slug}` : null,
     fetcher,
     {
-      revalidateOnFocus: false,
+      revalidateOnFocus: true,
       revalidateOnReconnect: true,
-      dedupingInterval: 60000,
+      revalidateOnMount: true,
+      dedupingInterval: 0,
       keepPreviousData: true,
     }
   )
